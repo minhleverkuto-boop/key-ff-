@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Key hôm nay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15181C; --panel:#1C2126; --ink:#ECE9E2; --muted:#8B939C; --fire:#FF6B35; --gold:#FFB627;
+  color-scheme: dark;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;}
+html{height:100%;}
+body{
+  margin:0; min-height:100%; background:var(--bg); color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  display:flex; align-items:center; justify-content:center; padding:24px;
+}
+.card{
+  background:var(--panel); border:1px solid #2E343C; border-radius:16px;
+  padding:32px 24px; max-width:380px; width:100%; text-align:center;
+}
+h1{font-family:'Barlow Condensed',sans-serif; font-size:22px; margin:0 0 6px;}
+p{color:var(--muted); font-size:13.5px; margin:0 0 20px;}
+.key{
+  font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:40px;
+  letter-spacing:6px; color:var(--gold); background:#23282F; border-radius:12px;
+  padding:16px 10px; margin-bottom:16px;
+}
+button{
+  width:100%; padding:12px; border:none; border-radius:9px; background:var(--fire);
+  color:#15181C; font-weight:600; font-size:14.5px; cursor:pointer;
+}
+.note{font-size:12px; color:var(--muted); margin-top:14px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🎯 Key hôm nay</h1>
+  <p>Dán key này vào app Độ Nhạy Free Fire để mở khoá.</p>
+  <div class="key" id="keyBox">------</div>
+  <button id="copyBtn">Sao chép Key</button>
+  <div class="note">Key chỉ có hiệu lực trong hôm nay.</div>
+</div>
+<script>
+function todayDateStr(){
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+}
+function todayKey(){
+  const salt = 'FFKEY2026'; // phải giống hệt chuỗi salt trong app chính
+  const str = todayDateStr() + salt;
+  let h = 0;
+  for(let i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i)) >>> 0; }
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let key = '';
+  let n = h;
+  for(let i=0;i<6;i++){ key += chars[n % chars.length]; n = Math.floor(n/chars.length); }
+  return key;
+}
+const key = todayKey();
+document.getElementById('keyBox').textContent = key;
+document.getElementById('copyBtn').addEventListener('click', ()=>{
+  navigator.clipboard.writeText(key).then(()=>{
+    const b = document.getElementById('copyBtn');
+    b.textContent = 'Đã sao chép ✓';
+    setTimeout(()=> b.textContent='Sao chép Key', 1200);
+  });
+});
+</script>
+</body>
+</html>
